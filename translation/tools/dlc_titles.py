@@ -83,3 +83,28 @@ d.text((1115, 640), '살', font=f, fill=col, anchor='mm')
 d.text((860, 700), '줄기', font=font(64, 'Regular'), fill=col, anchor='mm')
 im.convert('RGB').save('tex/ko/resources.assets__373.png')
 im.convert('RGB').resize((960, 540)).save('tex/preview_dlc3.png')
+
+# ---- 시작 경고 화면 (영문판 그림에서 본문만 지우고 한국어로) ----
+im = Image.open('tex/ko/sharedassets0.assets__48.png').convert('RGB') if False else None
+import UnityPy as _U, glob as _g
+_EN = _g.glob('D:/Program Files (x86)/Steam/steamapps/common/Paranoia Deliver Me/*_Data')[0] + '/'
+for _o in _U.load(_EN + 'sharedassets0.assets').objects:
+    if _o.type.name == 'Texture2D' and _o.peek_name() == '免责声明_Eng':
+        im = _o.read().image.convert('RGB')
+a = np.asarray(im).astype(int)
+gray = a.mean(2)
+lb = cv2.medianBlur(gray.astype(np.uint8), 41).astype(int)
+m = (((gray - lb) > 25) * 255).astype(np.uint8)
+mm = np.zeros_like(m); mm[470:720, 180:1740] = m[470:720, 180:1740]
+mm = cv2.dilate(mm, np.ones((7, 7), np.uint8))
+im = inpaint(im, mm, 9).convert('RGBA')
+d = ImageDraw.Draw(im)
+f = font(34, 'Regular')
+lines = ['본 작품에는 다소 잔혹한 폭력·공포 장면과 범죄 행위가 포함되어 있습니다.',
+         '이를 실제로 따라 하면 범죄가 되어 처벌받을 수 있으니, 절대 모방하지 마십시오.',
+         '본 작품은 허구이며, 등장하는 모든 인물과 단체의 이름은 지어낸 것으로',
+         '실제 인물·단체와는 아무런 관련이 없습니다.']
+for i, t in enumerate(lines):
+    d.text((960, 500 + i * 64), t, font=f, fill=(235, 230, 222, 255), anchor='mm')
+im.convert('RGB').save('tex/ko/sharedassets0.assets__48.png')
+im.convert('RGB').resize((960, 540)).save('tex/caution_prev.png')

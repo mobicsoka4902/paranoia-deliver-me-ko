@@ -3,7 +3,7 @@ python -I -X utf8 repo/translation/tools/release.py  (C:\\paranoia_build 에서)
 import hashlib, shutil, subprocess, zipfile, pathlib
 B = pathlib.Path(r'C:\paranoia_build'); REPO = B / 'repo'; ORIG = B / 'orig_cn'; OUT = B / 'out/DeliverMe_Data'
 WORK = B / 'xd'; VER = B / 'verify'; XD = REPO / 'korean_patch/xdelta3.exe'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 FILES = {'level0': 'level0', 'sharedassets0': 'sharedassets0.assets', 'resources': 'resources.assets'}
 ORIG_MD5 = {'level0': 'b63ef30d39c41e8d2b6582079474536b', 'sharedassets0': 'd58ced83bbcd7edce6d725fc7c60b9fd', 'resources': '6ec2544814cff85bf83ae6d4cb8744ef'}
 def md5(p):

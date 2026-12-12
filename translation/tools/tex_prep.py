@@ -2,7 +2,7 @@
 import UnityPy, glob, json
 import numpy as np
 from PIL import Image, ImageFilter
-CN = "D:/Program Files (x86)/Steam/steamapps/common/MyGame/DeliverMe_Data/"
+CN = 'C:/paranoia_build/orig_cn/'
 EN = glob.glob("D:/Program Files (x86)/Steam/steamapps/common/Paranoia Deliver Me/*_Data")[0] + '/'
 # 모양으로 짝 찾는 것(장 제목 카드, 휴대폰 화면)
 BYLOOK = ['第1章a','第1章b','第2章a','第2章b','第3章a','第3章b','第4章a','第4章b','第十重a','第十重b','五重','九重',
@@ -55,3 +55,41 @@ for f in ('resources.assets', 'sharedassets0.assets'):
             ei.save(f'tex/ko/{f}__{pid}.png'); plan.append([f, pid, n, n, 'name'])
 json.dump(plan, open('tex/plan_en.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 for p in plan: print(p)
+
+def fit(ei, ci):
+    # 영문 그림의 내용 영역을 중국어 그림의 내용 영역 안에 비율 유지로 맞춤
+    eb = ei.getbbox() or (0, 0) + ei.size
+    ei = ei.crop(eb)
+    bb = ci.getbbox() or (0, 0) + ci.size
+    bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+    sc = min(bw / ei.width, bh / ei.height)
+    r = ei.resize((max(1, round(ei.width * sc)), max(1, round(ei.height * sc))), Image.LANCZOS)
+    canvas = Image.new('RGBA', ci.size, (0, 0, 0, 0))
+    canvas.paste(r, (bb[0] + (bw - r.width) // 2, bb[1] + (bh - r.height) // 2))
+    return canvas
+
+# ---- 영문판 *_eng 그림 → 같은 이름(접미사 뺀) 중국어판 그림 ----
+import re
+plan2 = []
+cnn = {}
+for f in ('resources.assets', 'sharedassets0.assets'):
+    for pid, n, d in texs('C:/paranoia_build/orig_cn/', f):
+        cnn.setdefault(n, []).append((f, pid, d))
+SKIP = {'gangster'}   # resources 의 gangster 는 캐릭터 그림
+for f in ('resources.assets', 'sharedassets0.assets'):
+    for pid, n, d in texs(EN, f):
+        m = re.match(r'(.*?)_(eng|Eng)$', n)
+        if not m or m.group(1) not in cnn:
+            continue
+        ei = d.image.convert('RGBA')
+        for cf, cpid, cd in cnn[m.group(1)]:
+            if cf == 'resources.assets' and m.group(1) in SKIP:
+                continue
+            ci = cd.image.convert('RGBA')
+            out = ei
+            if ci.size != ei.size:
+                out = fit(ei, ci)
+            out.save(f'tex/ko/{cf}__{cpid}.png')
+            plan2.append([cf, cpid, m.group(1), n, ci.size == ei.size])
+json.dump(plan2, open('tex/plan_eng.json', 'w', encoding='utf8'), ensure_ascii=False, indent=0)
+print('eng', len(plan2), 'size differ', [p for p in plan2 if not p[4]])

@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title 妄想症 Deliver Me 한글패치 v1.0.0
+title 妄想症 Deliver Me 한글패치 v1.0.1
 cd /d "%~dp0"
 set "XD=%~dp0korean_patch\xdelta3.exe"
 set "ERR=0"
 echo ================================================
-echo  妄想症 Deliver Me (중국어판) 비공식 한국어 패치 v1.0.0
+echo  妄想症 Deliver Me (중국어판) 비공식 한국어 패치 v1.0.1
 echo ================================================
 echo.
 if not exist "%XD%" (
@@ -22,8 +22,8 @@ if not exist "%D%\level0" (
   goto :end
 )
 call :apply "%D%\level0" level0 b63ef30d39c41e8d2b6582079474536b 7deb9a85e035482788b4fb0d7c3f50e4
-call :apply "%D%\sharedassets0.assets" sharedassets0 d58ced83bbcd7edce6d725fc7c60b9fd 1b0c4c334016f5e16910eb1c21edbc9f
-call :apply "%D%\resources.assets" resources 6ec2544814cff85bf83ae6d4cb8744ef cd06971c699015ca886dad3cf01b3b51
+call :apply "%D%\sharedassets0.assets" sharedassets0 d58ced83bbcd7edce6d725fc7c60b9fd c6a0d17995ff8257296120902f4ff074
+call :apply "%D%\resources.assets" resources 6ec2544814cff85bf83ae6d4cb8744ef c581ba7b91cf44c3406831c1fc495990
 echo.
 if "%ERR%"=="0" (
   echo 완료했습니다. 게임을 켜면 한국어로 나옵니다.

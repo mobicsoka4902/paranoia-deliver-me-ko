@@ -1,12 +1,12 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
-title 妄想症 Deliver Me 한글패치 v1.0.0
+title 妄想症 Deliver Me 한글패치 v1.0.1
 cd /d "%~dp0"
 set "XD=%~dp0korean_patch\xdelta3.exe"
 set "ERR=0"
 echo ================================================
-echo  妄想症 Deliver Me (중국어판) 비공식 한국어 패치 v1.0.0
+echo  妄想症 Deliver Me (중국어판) 비공식 한국어 패치 v1.0.1
 echo ================================================
 echo.
 if not exist "%XD%" (

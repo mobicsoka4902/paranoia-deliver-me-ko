@@ -103,7 +103,11 @@ def patch_textures(env, fname):
             fmt = d.m_TextureFormat
             if fmt in (28, 29):           # crunch 는 다시 못 만들어서 DXT 로
                 fmt = 12 if fmt == 29 else 10
-            d.set_image(img.convert('RGBA') if fmt in (4, 12) else img.convert('RGB'), target_format=fmt)
+            rgba = img.convert('RGBA')
+            has_alpha = rgba.getextrema()[3][0] < 255
+            if has_alpha and fmt in (3, 10):   # 알파가 필요한데 원래 형식에 알파가 없으면 DXT5/RGBA32 로
+                fmt = 12 if fmt == 10 else 4
+            d.set_image(rgba if fmt in (4, 12) else img.convert('RGB'), target_format=fmt)
             d.save()
             n += 1
     assert n == len(want), (fname, n, len(want))
