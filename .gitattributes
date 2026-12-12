@@ -1,0 +1,5 @@
+* text=auto
+*.bat -text
+*.xdelta binary
+*.exe binary
+*.zip binary
